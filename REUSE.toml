@@ -14,3 +14,12 @@ path = [
 ]
 SPDX-FileCopyrightText = "2026 Benjamin DIDIER <contact@aziks.aleeas.com>"
 SPDX-License-Identifier = "CC0-1.0"
+
+# https://github.com/primer/css/blob/main/src/markdown/README.md
+[[annotations]]
+path = "assets/generated/**.css"
+SPDX-FileCopyrightText = [
+  "(c) 2021 GitHub Inc.",
+  "(c) Sindre Sorhus <sindresorhus@gmail.com> (https://sindresorhus.com)",
+]
+SPDX-License-Identifier = "MIT"

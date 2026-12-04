@@ -11,3 +11,6 @@ repository = "https://github.com/Aziks0/what-a-look"
 license = "GPL-3.0-or-later"
 
 [dependencies]
+
+[workspace]
+members = ["crates/gen-css"]
