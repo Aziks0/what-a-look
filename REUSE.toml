@@ -5,16 +5,12 @@
 version = 1
 
 [[annotations]]
-path = "package.json"
-SPDX-FileCopyrightText = "2026 Benjamin DIDIER <contact@aziks.aleeas.com>"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = "bun.lock"
-SPDX-FileCopyrightText = "2026 Benjamin DIDIER <contact@aziks.aleeas.com>"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = "biome.json"
+path = [
+  "package.json",
+  "bun.lock",
+  "biome.json",
+  "Cargo.toml",
+  "Cargo.lock",
+]
 SPDX-FileCopyrightText = "2026 Benjamin DIDIER <contact@aziks.aleeas.com>"
 SPDX-License-Identifier = "CC0-1.0"

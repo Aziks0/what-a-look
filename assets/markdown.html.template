@@ -8,7 +8,7 @@
 <head>
   <meta charset='utf-8'>
   <meta name='viewport' content='width=device-width, initial-scale=1'>
-  <title>Markdown Preview</title>
+  <title>what-a-look — Markdown Preview</title>
   <style>
     body {
       max-width: max-content !important;

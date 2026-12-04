@@ -2,19 +2,35 @@
 #
 # SPDX-License-Identifier: CC0-1.0
 
-# Configuration file for `prek`, a git hook framework written in Rust.
-# See https://prek.j178.dev for more information.
 #:schema https://www.schemastore.org/prek.json
 
 [[repos]]
 repo = "local"
 hooks = [
   {
+    id = "cargo-clippy",
+    name = "cargo clippy",
+    language = "system",
+    entry = "cargo clippy --all-targets --all-features --workspace",
+    files = { glob = ["**/*.rs", "Cargo.toml", "Cargo.lock"] },
+    include_deleted = true,
+    pass_filenames = false,
+    fail_fast = true,
+  },
+  {
+    id = "cargo-fmt",
+    name = "cargo fmt",
+    language = "system",
+    entry = "cargo fmt --all",
+    types = ["rust"],
+    pass_filenames = false,
+  },
+  {
     id = "bun-check",
     name = "bun check",
     language = "system",
     entry = "bun check",
-    files = { glob = ["src/**", "package.json", "tsconfig.json"] },
+    files = { glob = ["scripts/**", "package.json", "tsconfig.json"] },
     include_deleted = true,
     pass_filenames = false,
     fail_fast = true,
@@ -34,7 +50,7 @@ hooks = [{ id = "reuse-lint-file" }]
 
 [[repos]]
 repo = "https://github.com/tombi-toml/tombi-pre-commit"
-rev = "6f428aba5ced98b5a579ff23cab6b39822b4347d" # v1.11.2
+rev = "1066584123cce44a99b4818c2b2c4a7e732ff8e9" # v1.11.3
 hooks = [
   { id = "tombi-format" },
   { id = "tombi-lint" },

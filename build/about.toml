@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Benjamin DIDIER <contact@aziks.aleeas.com>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+accepted = [
+  "GPL-3.0-or-later",
+]
+private = { ignore = true }

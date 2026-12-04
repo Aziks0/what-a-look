@@ -66,7 +66,7 @@ what-a-look -i ./README.md | lynx -stdin
 This repository contains sources available under a multitude of open source licenses.
 
 `what-a-look`, as a whole, is licensed under the GNU General Public License version 3 or later. A copy of the licensing
-terms is available [here](LICENSE).
+terms is available [here](LICENSES/GPL-3.0-or-later.txt).
 
 Being [REUSE-compliant](https://reuse.software/), every file, if possible, contains a license header with information on
 its copyrights. You can get a Software Bill Of Materials by installing the [REUSE

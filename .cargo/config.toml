@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Benjamin DIDIER <contact@aziks.aleeas.com>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+[target.x86_64-pc-windows-msvc]
+rustflags = [
+  # Remove the need for `vcruntime140.dll`.
+  "-Ctarget-feature=+crt-static",
+  # Target cpus from 2013 and onward.
+  "-Ctarget-cpu=x86-64-v3",
+]

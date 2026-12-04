@@ -2,6 +2,9 @@
 #
 # SPDX-License-Identifier: CC0-1.0
 
+[files]
+exclude = ["Cargo.lock"]
+
 [format]
 [format.rules]
 trailing-comment-space-width = 1

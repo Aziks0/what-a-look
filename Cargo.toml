@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Benjamin DIDIER <contact@aziks.aleeas.com>
+#
+# SPDX-License-Identifier: CC0-1.0
+
+[package]
+name = "what-a-look"
+version = "0.1.0"
+edition = "2024"
+description = "Generate an html file to preview your GitHub markdown files."
+repository = "https://github.com/Aziks0/what-a-look"
+license = "GPL-3.0-or-later"
+
+[dependencies]
