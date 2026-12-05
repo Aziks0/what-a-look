@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+mod html;
 mod utils;
 
 use std::fs;
@@ -95,11 +96,24 @@ fn main() {
         }
     }
 
-    let _input = fs::read_to_string(args.input.as_path()).unwrap_or_else(|err| {
+    let input = fs::read_to_string(args.input.as_path()).unwrap_or_else(|err| {
         utils::exit_error!(
             "Could not read input file at {}: {}",
             args.input.display(),
             err
         )
     });
+
+    let html = html::markdown_to_html_elements(input);
+    if let Some(output) = &args.output {
+        fs::write(output, html).unwrap_or_else(|err| {
+            utils::exit_error!(
+                "Could not write to output file at {}: {}",
+                output.display(),
+                err
+            )
+        })
+    } else {
+        println!("{}", html);
+    }
 }
