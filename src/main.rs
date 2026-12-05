@@ -2,6 +2,104 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+mod utils;
+
+use std::fs;
+use std::path::PathBuf;
+
+struct Args {
+    input: PathBuf,
+    output: Option<PathBuf>,
+    overwrite: bool,
+    force_dark: bool,
+}
+
+fn parse_args() -> Args {
+    fn exit_help(message: &str) -> ! {
+        eprintln!("Error: {}\n\nFor more information, try '--help'.", message);
+        std::process::exit(1);
+    }
+
+    fn print_help() -> ! {
+        const HELP: &str = "
+what-a-look, get an html file to preview your GitHub markdown files.
+
+Usage: what-a-look [OPTIONS] MARKDOWN_FILE
+
+Positional arguments:
+  MARKDOWN_FILE      Path to markdown file.
+
+Options:
+  -o, --out OUT_FILE Path to output file. Default is to print to stdout.
+  --no-overwrite     Do not overwrite the output file if it already exists. Default is to overwrite.
+  --force-dark       Force the preview to use dark-mode.
+  -h, --help         Print help.
+";
+
+        println!("{}", HELP.trim_ascii());
+        std::process::exit(0);
+    }
+
+    let mut args = Args {
+        input: PathBuf::new(),
+        output: None,
+        overwrite: true,
+        force_dark: false,
+    };
+
+    let mut process_args = std::env::args().skip(1);
+
+    while let Some(arg) = process_args.next() {
+        match arg.as_str() {
+            "--help" => print_help(),
+            "--no-overwrite" => args.overwrite = false,
+            "--force-dark" => args.force_dark = true,
+            "-o" | "--output" => {
+                if args.output.is_some() {
+                    exit_help("Only one output allowed");
+                }
+
+                args.output = process_args
+                    .next()
+                    .map(PathBuf::from)
+                    .or_else(|| exit_help("Missing output file path"))
+            }
+            positional if args.input == PathBuf::new() => {
+                args.input = PathBuf::from(positional);
+            }
+            _ => exit_help("Only one positional argument allowed"),
+        }
+    }
+
+    if args.input == PathBuf::new() {
+        exit_help("Missing markdown file path");
+    }
+
+    args
+}
+
 fn main() {
-    println!("Hello, world!");
+    let args = parse_args();
+
+    if !args.overwrite
+        && let Some(output) = &args.output
+    {
+        match output.try_exists() {
+            Ok(false) => {}
+            Ok(true) => utils::exit_error!("Output file already exists"),
+            Err(err) => utils::exit_error!(
+                "Could not check if output file already exists at {}: {}",
+                output.display(),
+                err
+            ),
+        }
+    }
+
+    let _input = fs::read_to_string(args.input.as_path()).unwrap_or_else(|err| {
+        utils::exit_error!(
+            "Could not read input file at {}: {}",
+            args.input.display(),
+            err
+        )
+    });
 }
