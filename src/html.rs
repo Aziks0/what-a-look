@@ -5,7 +5,7 @@
 use comrak::Options;
 
 /// Parse and render a markdown document into html elements.
-pub fn markdown_to_html_elements(markdown: impl AsRef<str>) -> String {
+pub fn markdown_to_html_elements(markdown: impl AsRef<str>, unsafe_html: bool) -> String {
     let mut options = Options::default();
 
     // Enable GFM extensions.
@@ -24,7 +24,8 @@ pub fn markdown_to_html_elements(markdown: impl AsRef<str>) -> String {
     options.extension.math_dollars = true;
 
     options.render.compact_html = true;
-    options.render.r#unsafe = true;
+
+    options.render.r#unsafe = unsafe_html;
 
     comrak::markdown_to_html(markdown.as_ref(), &options)
 }

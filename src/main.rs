@@ -11,6 +11,7 @@ use std::path::PathBuf;
 struct Args {
     input: PathBuf,
     output: Option<PathBuf>,
+    unsafe_html: bool,
     overwrite: bool,
     force_dark: bool,
 }
@@ -32,6 +33,7 @@ Positional arguments:
 
 Options:
   -o, --out OUT_FILE Path to output file. Default is to print to stdout.
+  --no-unsafe-html   Remove html elements from the input. Use it if you don't trust the input.
   --no-overwrite     Do not overwrite the output file if it already exists. Default is to overwrite.
   --force-dark       Force the preview to use dark-mode.
   -h, --help         Print help.
@@ -44,6 +46,7 @@ Options:
     let mut args = Args {
         input: PathBuf::new(),
         output: None,
+        unsafe_html: true,
         overwrite: true,
         force_dark: false,
     };
@@ -53,6 +56,7 @@ Options:
     while let Some(arg) = process_args.next() {
         match arg.as_str() {
             "--help" => print_help(),
+            "--no-unsafe-html" => args.unsafe_html = false,
             "--no-overwrite" => args.overwrite = false,
             "--force-dark" => args.force_dark = true,
             "-o" | "--output" => {
@@ -104,7 +108,7 @@ fn main() {
         )
     });
 
-    let html = html::markdown_to_html_elements(input);
+    let html = html::markdown_to_html_elements(input, args.unsafe_html);
     if let Some(output) = &args.output {
         fs::write(output, html).unwrap_or_else(|err| {
             utils::exit_error!(
