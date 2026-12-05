@@ -108,7 +108,7 @@ fn main() {
         )
     });
 
-    let html = html::markdown_to_html_elements(input, args.unsafe_html);
+    let html = html::from_markdown(input, args.unsafe_html, args.force_dark);
     if let Some(output) = &args.output {
         fs::write(output, html).unwrap_or_else(|err| {
             utils::exit_error!(
