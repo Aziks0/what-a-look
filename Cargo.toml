@@ -14,7 +14,10 @@ license = "GPL-3.0-or-later"
 comrak = { version = "1.3.0", default-features = false }
 
 [workspace]
-members = ["crates/gen-css"]
+members = [
+  "crates/gen-css",
+  "crates/gen-icons",
+]
 
 [profile.release]
 lto = true

@@ -6,6 +6,7 @@
     "fmt": "bunx biome check --fix"
   },
   "dependencies": {
+    "@primer/octicons": "^19.43.0",
     "github-markdown-css": "^5.9.0"
   },
   "devDependencies": {
