@@ -2,6 +2,8 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+use std::path::PathBuf;
+
 use crate::{markdown, utils};
 
 const fn page_as_parts() -> (&'static str, &'static str, &'static str) {
@@ -20,7 +22,13 @@ const fn page_as_parts() -> (&'static str, &'static str, &'static str) {
 }
 
 /// Generate an html page for the given markdown document.
-pub fn from_markdown(markdown: impl AsRef<str>, unsafe_html: bool, force_dark: bool) -> String {
+pub fn from_markdown(
+    markdown: impl AsRef<str>,
+    root: PathBuf,
+    unsafe_html: bool,
+    canonicalize: bool,
+    force_dark: bool,
+) -> String {
     const FULL_CSS: &str = include_str!(concat!(
         env!("CARGO_WORKSPACE_DIR"),
         "assets/generated/full.css"
@@ -36,7 +44,7 @@ pub fn from_markdown(markdown: impl AsRef<str>, unsafe_html: bool, force_dark: b
         "assets/generated/force-dark.css"
     ));
 
-    let markdown = markdown::to_html_elements(markdown, unsafe_html);
+    let markdown = markdown::to_html_elements(markdown, root, unsafe_html, canonicalize);
 
     let (before_style, before_body, rest) = page_as_parts();
 

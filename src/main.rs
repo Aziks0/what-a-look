@@ -7,12 +7,13 @@ mod markdown;
 mod utils;
 
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 struct Args {
     input: PathBuf,
     output: Option<PathBuf>,
     unsafe_html: bool,
+    canonicalize: bool,
     overwrite: bool,
     force_dark: bool,
 }
@@ -34,6 +35,7 @@ Positional arguments:
 
 Options:
   -o, --out OUT_FILE Path to output file. Default is to print to stdout.
+  -c, --canonicalize Convert paths to their absolute and normalized form.
   --no-unsafe-html   Remove html elements from the input. Use it if you don't trust the input.
   --no-overwrite     Do not overwrite the output file if it already exists. Default is to overwrite.
   --force-dark       Force the preview to use dark-mode.
@@ -48,6 +50,7 @@ Options:
         input: PathBuf::new(),
         output: None,
         unsafe_html: true,
+        canonicalize: false,
         overwrite: true,
         force_dark: false,
     };
@@ -60,6 +63,7 @@ Options:
             "--no-unsafe-html" => args.unsafe_html = false,
             "--no-overwrite" => args.overwrite = false,
             "--force-dark" => args.force_dark = true,
+            "-c" | "--canonicalize" => args.canonicalize = true,
             "-o" | "--output" => {
                 if args.output.is_some() {
                     exit_help("Only one output allowed");
@@ -79,6 +83,10 @@ Options:
 
     if args.input == PathBuf::new() {
         exit_help("Missing markdown file path");
+    }
+
+    if args.canonicalize && !args.unsafe_html {
+        exit_help("'--no-unsafe' cannot be used with '--canonicalize' as it is unsafe");
     }
 
     args
@@ -109,7 +117,18 @@ fn main() {
         )
     });
 
-    let html = html::from_markdown(input, args.unsafe_html, args.force_dark);
+    let root = Path::new(&args.input)
+        .parent()
+        .map(PathBuf::from)
+        .unwrap_or_default();
+
+    let html = html::from_markdown(
+        input,
+        root,
+        args.unsafe_html,
+        args.canonicalize,
+        args.force_dark,
+    );
     if let Some(output) = &args.output {
         fs::write(output, html).unwrap_or_else(|err| {
             utils::exit_error!(
