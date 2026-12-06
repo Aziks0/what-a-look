@@ -55,6 +55,7 @@ pub const fn split<'a, 'b>(string: &'a str, needle: &'b str) -> (&'a str, &'a st
 
 macro_rules! exit_error {
     ($($arg:tt)*) => {{
+        std::hint::cold_path();
         eprint!("Error: ");
         eprintln!($($arg)*);
         std::process::exit(1);

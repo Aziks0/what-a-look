@@ -117,8 +117,8 @@ fn format_node_canonicalize(
         ))
     }
 
-    // We need to drop the mutable borrow of `node` to call the `render` functions. That's why it's
-    // in a function.
+    // We need to drop the mutable borrow of `node` to call the `render` functions. That's why we
+    // put this match in a function.
     fn canonicalize_node(context: &mut Context<Data>, node: Node<'_>) -> bool {
         match &mut node.data_mut().value {
             NodeValue::HtmlBlock(html) => {
