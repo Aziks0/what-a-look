@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 mod html;
+mod markdown;
 mod utils;
 
 use std::fs;
