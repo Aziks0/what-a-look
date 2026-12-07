@@ -11,7 +11,7 @@ hooks = [
     id = "cargo-clippy",
     name = "cargo clippy",
     language = "system",
-    entry = "cargo clippy --all-targets --all-features --workspace",
+    entry = "cargo clippy --all-targets --all-features --workspace -- -Dwarnings",
     files = { glob = ["**/*.rs", "Cargo.toml", "Cargo.lock"] },
     include_deleted = true,
     pass_filenames = false,
