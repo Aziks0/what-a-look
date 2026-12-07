@@ -315,9 +315,7 @@ pub fn to_html_elements(
         },
         Data { root, canonicalize },
     )
-    .unwrap_or_else(|err| {
-        utils::exit_error!("Could not render markdown document to html: {}", err)
-    });
+    .expect("Markdown rendering to `String` should never fail.");
 
     html
 }
