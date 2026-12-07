@@ -102,11 +102,11 @@ fn main() {
 
     let dark_color_scheme_css = {
         let index = get_media_query_color_scheme_index(&stylesheet, "dark".into());
-        stylesheet.rules.0.swap_remove(index)
+        stylesheet.rules.0.remove(index)
     };
     let light_color_scheme_css = {
         let index = get_media_query_color_scheme_index(&stylesheet, "light".into());
-        stylesheet.rules.0.swap_remove(index)
+        stylesheet.rules.0.remove(index)
     };
 
     let color_scheme_css = {
