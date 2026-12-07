@@ -109,26 +109,29 @@ fn main() {
         }
     }
 
-    let input = fs::read_to_string(args.input.as_path()).unwrap_or_else(|err| {
-        utils::exit_error!(
-            "Could not read input file at {}: {}",
-            args.input.display(),
-            err
+    let html = {
+        let markdown = fs::read_to_string(&args.input).unwrap_or_else(|err| {
+            utils::exit_error!(
+                "Could not read input file at {}: {}",
+                args.input.display(),
+                err
+            )
+        });
+
+        let root = Path::new(&args.input)
+            .parent()
+            .map(PathBuf::from)
+            .unwrap_or_default();
+
+        html::from_markdown(
+            markdown,
+            root,
+            args.unsafe_html,
+            args.canonicalize,
+            args.force_dark,
         )
-    });
+    };
 
-    let root = Path::new(&args.input)
-        .parent()
-        .map(PathBuf::from)
-        .unwrap_or_default();
-
-    let html = html::from_markdown(
-        input,
-        root,
-        args.unsafe_html,
-        args.canonicalize,
-        args.force_dark,
-    );
     if let Some(output) = &args.output {
         fs::write(output, html).unwrap_or_else(|err| {
             utils::exit_error!(
