@@ -81,7 +81,11 @@ fn write_css_to_file(name: &'static str, css: impl AsRef<str>) {
 fn main() {
     println!("cargo::rerun-if-changed=build.rs");
 
-    let mut stylesheet = StyleSheet::parse(CSS, ParserOptions::default())
+    // Fix for links not being underlined.
+    // FIXME: https://github.com/sindresorhus/generate-github-markdown-css/issues/47
+    let css = format!("{} .markdown-body a {{ text-decoration: underline }}", CSS);
+
+    let mut stylesheet = StyleSheet::parse(&css, ParserOptions::default())
         .expect("github-markdown.css should be valid css");
 
     let targets = Targets {
