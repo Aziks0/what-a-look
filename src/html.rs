@@ -18,7 +18,7 @@ const fn page_as_parts() -> (&'static str, &'static str, &'static str) {
     let needle = "{{ GITHUB_MARKDOWN_BODY }}";
     let (before_body, rest) = utils::split(rest, needle);
 
-    return (before_style, before_body, rest);
+    (before_style, before_body, rest)
 }
 
 /// Generate an html page for the given markdown document.
@@ -80,5 +80,5 @@ pub fn from_markdown(
         "HTML page len is larger than expected."
     );
 
-    return page;
+    page
 }

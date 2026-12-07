@@ -156,8 +156,8 @@ fn format_node_canonicalize(
             NodeValue::HtmlBlock(_) => comrak::html::format_node_default(context, node, entering),
             // Default node rendering for images and links escape hrefs, which ruins our canonical
             // paths.
-            NodeValue::Image(image) => render_image_entering(context, node, &image),
-            NodeValue::Link(link) => render_link_entering(context, node, &link),
+            NodeValue::Image(image) => render_image_entering(context, node, image),
+            NodeValue::Link(link) => render_link_entering(context, node, link),
             _ => return None,
         })
     } else {
@@ -302,7 +302,7 @@ pub fn to_html_elements(
         &Plugins::default(),
         |context, node, entering| {
             if let NodeValue::Alert(alert) = &node.data().value {
-                return render_alert(context, node, entering, &alert);
+                return render_alert(context, node, entering, alert);
             }
 
             if context.user.canonicalize

@@ -9,8 +9,8 @@
 /// # Panics
 ///
 /// Panics if needle is empty.
-pub const fn split<'a, 'b>(string: &'a str, needle: &'b str) -> (&'a str, &'a str) {
-    if needle.len() == 0 {
+pub const fn split<'a>(string: &'a str, needle: &str) -> (&'a str, &'a str) {
+    if needle.is_empty() {
         panic!("Needle is empty.");
     };
 
