@@ -1,0 +1,47 @@
+{
+  "name": "what-a-look",
+  "version": "2.0.0",
+  "description": "Generate an html file to preview your GitHub markdown files",
+  "license": "GPL-3.0-or-later",
+  "author": {
+    "name": "Benjamin DIDIER",
+    "email": "contact@aziks.aleeas.com"
+  },
+  "repository": {
+    "url": "git+https://github.com/Aziks0/what-a-look.git"
+  },
+  "keywords": [
+    "markdown",
+    "cli",
+    "gfm",
+    "github"
+  ],
+  "module": "index.ts",
+  "type": "module",
+  "files": [
+    ""
+  ],
+  "bin": {
+    "what-a-look": "dist/index.js"
+  },
+  "napi": {
+    "binaryName": "what-a-look",
+    "packageName": "@aziks/what-a-look",
+    "targets": [
+      "x86_64-pc-windows-msvc",
+      "x86_64-unknown-linux-gnu",
+      "x86_64-unknown-linux-musl",
+      "x86_64-apple-darwin",
+      "aarch64-pc-windows-msvc",
+      "aarch64-unknown-linux-gnu",
+      "aarch64-unknown-linux-musl",
+      "aarch64-apple-darwin"
+    ]
+  },
+  "engines": {
+    "node": ">= 10"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}

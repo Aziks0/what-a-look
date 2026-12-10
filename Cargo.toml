@@ -19,6 +19,7 @@ regex = "1.13.2"
 members = [
   "crates/gen-css",
   "crates/gen-icons",
+  "crates/napi-lib",
 ]
 
 [profile.release]

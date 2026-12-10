@@ -11,6 +11,7 @@ path = [
   "biome.json",
   "Cargo.toml",
   "Cargo.lock",
+  "package/package.json",
 ]
 SPDX-FileCopyrightText = "2026 Benjamin DIDIER <contact@aziks.aleeas.com>"
 SPDX-License-Identifier = "CC0-1.0"
@@ -28,4 +29,10 @@ SPDX-License-Identifier = "MIT"
 [[annotations]]
 path = "assets/generated/**.svg"
 SPDX-FileCopyrightText = "(c) 2021 GitHub Inc."
+SPDX-License-Identifier = "MIT"
+
+# https://github.com/napi-rs/napi-rs
+[[annotations]]
+path = "package/generated/**"
+SPDX-FileCopyrightText = "(c) 2020-present LongYinan"
 SPDX-License-Identifier = "MIT"

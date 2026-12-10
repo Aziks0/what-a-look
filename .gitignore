@@ -4,6 +4,9 @@
 
 target
 node_modules
+package/generated/*.node
 
 dist
 *.tgz
+
+scratch

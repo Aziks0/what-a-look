@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: CC0-1.0
  */
 {
-  "include": ["scripts/**/*.ts"],
+  "include": ["scripts/**/*.ts", "package/index.ts"],
   "compilerOptions": {
     "lib": ["ESNext"],
     "target": "esnext",

@@ -1,9 +1,12 @@
 {
-  "private": "true",
+  "private": true,
   "type": "module",
   "scripts": {
     "typecheck": "bun check",
-    "fmt": "bunx biome check --fix"
+    "fmt": "bunx biome check --fix",
+    "build-napi": "napi build -p napi-lib -o package/generated --package-json-path package/package.json --platform --release",
+    "build-js": "bun build --production --target node ./package/index.ts --outdir ./dist",
+    "build": "bun run build-napi && bun run build-js"
   },
   "dependencies": {
     "@primer/octicons": "^19.43.0",
@@ -11,6 +14,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.7",
+    "@napi-rs/cli": "^3.11.1",
     "@types/bun": "latest",
     "@types/nunjucks": "^3.2.6",
     "nunjucks": "^3.2.4"
