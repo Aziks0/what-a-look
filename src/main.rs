@@ -18,7 +18,7 @@ struct Args {
     force_dark: bool,
 }
 
-fn parse_args() -> Args {
+fn parse_args(mut process_args: impl Iterator<Item = String>) -> Args {
     fn exit_help(message: &str) -> ! {
         eprintln!("Error: {}\n\nFor more information, try '--help'.", message);
         std::process::exit(1);
@@ -54,8 +54,6 @@ Options:
         overwrite: true,
         force_dark: false,
     };
-
-    let mut process_args = std::env::args().skip(1);
 
     while let Some(arg) = process_args.next() {
         match arg.as_str() {
@@ -93,7 +91,8 @@ Options:
 }
 
 fn main() {
-    let args = parse_args();
+    let process_args = std::env::args().skip(1);
+    let args = parse_args(process_args);
 
     if !args.overwrite
         && let Some(output) = &args.output
