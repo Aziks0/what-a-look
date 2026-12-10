@@ -7,10 +7,38 @@
 # https://github.com/rust-lang/cargo/issues/3946#issuecomment-973132993
 CARGO_WORKSPACE_DIR = { value = "", relative = true }
 
+[target.aarch64-pc-windows-msvc]
+rustflags = [
+  # Remove the need for `vcruntime140.dll`.
+  "-Ctarget-feature=+crt-static",
+]
+
+[target.aarch64-unknown-linux-musl]
+rustflags = ["-C", "target-feature=-crt-static"]
+
+[target.x86_64-apple-darwin]
+rustflags = [
+  # Target cpus from 2013 and onward.
+  "-Ctarget-cpu=x86-64-v3",
+]
+
 [target.x86_64-pc-windows-msvc]
 rustflags = [
   # Remove the need for `vcruntime140.dll`.
   "-Ctarget-feature=+crt-static",
+  # Target cpus from 2013 and onward.
+  "-Ctarget-cpu=x86-64-v3",
+]
+
+[target.x86_64-unknown-linux-gcc]
+rustflags = [
+  # Target cpus from 2013 and onward.
+  "-Ctarget-cpu=x86-64-v3",
+]
+
+[target.x86_64-unknown-linux-musl]
+rustflags = [
+  "-Ctarget-feature=-crt-static",
   # Target cpus from 2013 and onward.
   "-Ctarget-cpu=x86-64-v3",
 ]

@@ -19,7 +19,9 @@
   "module": "index.ts",
   "type": "module",
   "files": [
-    ""
+    "!dist",
+    "./README.md",
+    "./LICENSES.md"
   ],
   "bin": {
     "what-a-look": "dist/index.js"

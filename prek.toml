@@ -57,6 +57,11 @@ hooks = [
 ]
 
 [[repos]]
+repo = "https://github.com/zizmorcore/zizmor-pre-commit"
+rev = "c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8" # v1.33.1
+hooks = [{ id = "zizmor", args = ["--pedantic", "--no-progress"] }]
+
+[[repos]]
 repo = "builtin"
 hooks = [
   { id = "trailing-whitespace" },

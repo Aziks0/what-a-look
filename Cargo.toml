@@ -9,6 +9,14 @@ edition = "2024"
 description = "Generate an html file to preview your GitHub markdown files."
 repository = "https://github.com/Aziks0/what-a-look"
 license = "GPL-3.0-or-later"
+include = [
+  "assets/generated/**",
+  "src/**",
+  "Cargo.lock",
+  "Cargo.toml",
+  "./README.md",
+  "./LICENSES.md",
+]
 
 [dependencies]
 comrak = { version = "1.3.0", default-features = false }
