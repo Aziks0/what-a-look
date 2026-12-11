@@ -180,11 +180,11 @@ fn icon(alert_type: AlertType) -> &'static str {
     ));
     const REPORT: &str = include_str!(concat!(
         env!("CARGO_WORKSPACE_DIR"),
-        "assets/generated/rEPORT.svg"
+        "assets/generated/report.svg"
     ));
     const STOP: &str = include_str!(concat!(
         env!("CARGO_WORKSPACE_DIR"),
-        "assets/generated/sTOP.svg"
+        "assets/generated/stop.svg"
     ));
 
     match alert_type {
