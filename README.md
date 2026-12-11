@@ -14,7 +14,7 @@ Generate an html file to preview your GitHub markdown files.
 
 ### Pre-built
 
-Download the [latest pre-built executable for your system](https://github.com/Aziks0/muteit/releases/latest).
+Download the [latest pre-built executable for your system](https://github.com/Aziks0/what-a-look/releases/latest).
 
 ### JS package manager
 
@@ -98,5 +98,5 @@ Being [REUSE-compliant](https://reuse.software/), every file, if possible, conta
 its copyrights. You can get a Software Bill Of Materials by installing the [REUSE
 tool](https://codeberg.org/fsfe/reuse-tool.git), cloning this repository, and running `reuse spdx -o sbom.spdx`.
 
-Is made available to download, on the [release page](https://github.com/Aziks0/muteit/releases/latest) and for every
-release, a `LICENSES.md` file containing all the licensing terms of the code used by this software.
+Is made available to download, on the [release page](https://github.com/Aziks0/what-a-look/releases/latest) and for
+every release, a `LICENSES.md` file containing all the licensing terms of the code used by this software.
