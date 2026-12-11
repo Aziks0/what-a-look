@@ -4,7 +4,7 @@
 
 [package]
 name = "what-a-look"
-version = "2.0.0"
+version = "2.0.1"
 edition = "2024"
 description = "Generate an html file to preview your GitHub markdown files"
 repository = "https://github.com/Aziks0/what-a-look"
