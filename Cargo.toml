@@ -6,7 +6,7 @@
 name = "what-a-look"
 version = "0.1.0"
 edition = "2024"
-description = "Generate an html file to preview your GitHub markdown files."
+description = "Generate an html file to preview your GitHub markdown files"
 repository = "https://github.com/Aziks0/what-a-look"
 license = "GPL-3.0-or-later"
 include = [
