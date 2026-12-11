@@ -42,8 +42,5 @@
   },
   "engines": {
     "node": ">= 10"
-  },
-  "peerDependencies": {
-    "typescript": "^7"
   }
 }
