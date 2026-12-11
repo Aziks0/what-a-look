@@ -5,6 +5,7 @@
 import { $ } from "bun";
 
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 /**
@@ -81,12 +82,10 @@ export class TempDirectory implements Disposable {
    *
    * @example using temp = new TempDirectory();
    *
-   * @throws Will throw an error if the `TEMP` env doesn't exist.
    * @throws Will throw an error if the temporary directory couldn't be created.
    */
   constructor() {
-    const tempDirectory = process.env.TEMP ?? thrower("`TEMP` env is not set.");
-    this.path = path.join(tempDirectory, Bun.randomUUIDv7());
+    this.path = path.join(os.tmpdir(), Bun.randomUUIDv7());
     fs.mkdirSync(this.path, { recursive: false });
   }
 
