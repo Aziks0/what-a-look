@@ -4,9 +4,7 @@
   "scripts": {
     "typecheck": "bun check",
     "fmt": "bunx biome check --fix",
-    "build-napi": "napi build -p napi-lib -o package/generated --package-json-path package/package.json --platform --release",
-    "build-js": "bun build --production --asset-naming \"[name].[ext]\" --target node ./package/index.ts --outdir ./dist",
-    "build": "bun run build-napi && bun run build-js"
+    "build-napi": "napi build -p napi-lib -o package/generated --package-json-path package/package.json --platform --release"
   },
   "dependencies": {
     "@primer/octicons": "^19.43.0",

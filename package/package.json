@@ -16,15 +16,16 @@
     "gfm",
     "github"
   ],
-  "module": "index.ts",
+  "module": "index.js",
   "type": "module",
   "files": [
-    "!dist",
-    "./README.md",
-    "./LICENSES.md"
+    "index.js",
+    "generated/index.js",
+    "README.md",
+    "LICENSES.md"
   ],
   "bin": {
-    "what-a-look": "dist/index.js"
+    "what-a-look": "index.js"
   },
   "napi": {
     "binaryName": "what-a-look",

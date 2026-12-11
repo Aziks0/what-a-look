@@ -141,18 +141,16 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: lib-*
-          path: dist
+          path: package/dist
 
       - name: Prepare napi
         run: |
           bunx napi create-npm-dirs --cwd package --npm-dir ./npm
-          bunx napi artifacts --cwd package --npm-dir ./npm -o ../dist
+          bunx napi artifacts --cwd package --npm-dir ./npm -o ./dist
           bunx napi prepublish --cwd package --npm-dir ./npm --no-gh-release
 
       - name: Publish packages
         run: |
-          bun run build-js
-          mv dist package/dist
           cd package
           npm publish --access public
 
