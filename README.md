@@ -12,6 +12,12 @@ Generate an html file to preview your GitHub markdown files.
 
 ## Installation
 
+### Pre-built
+
+Download the [latest pre-built executable for your system](https://github.com/Aziks0/muteit/releases/latest).
+
+### JS package manager
+
 Use the javascript package manager of your choice to install `what-a-look` globally:
 
 ```sh
@@ -28,16 +34,30 @@ bunx what-a-look [OPTIONS]
 pnpx what-a-look [OPTIONS]
 ```
 
+### Build it
+
+Build and install the executable using cargo:
+
+```sh
+cargo install what-a-look
+```
+
 ## Usage
 
 ```sh
-what-a-look [OPTIONS]
+what-a-look [OPTIONS] MARKDOWN_FILE
 ```
+
+### Positional arguments
+
+- `MARKDOWN_FILE` — Path to markdown file.
 
 ### Options
 
-- `-i`, `--in` — Path to markdown file. It needs the `.md` extension.
-- `-o`, `--out` — Out file. Default is to print to stdout.
+- `-o`, `--out` — Path to output file. Default is to print to stdout.
+- `-c`, `--canonicalize` — Convert paths to their absolute and normalized form.
+- `--no-unsafe-html` — Remove html elements from the input. Use it if you don't trust the input.
+- `--no-overwrite` — Do not overwrite the output file if it already exists. Default is to overwrite.
 - `--force-dark` — Force the preview to use dark-mode.
 - `-h`, `--help` — Print help.
 
@@ -46,19 +66,25 @@ what-a-look [OPTIONS]
 Write to a file:
 
 ```sh
-what-a-look -i ./README.md -o README.html
+what-a-look -o README.html ./README.md
+```
+
+Canonicalize paths so you can move the output file away from its assets:
+
+```sh
+what-a-look -c -o ./scratch/README.html ./README.md
 ```
 
 Pipe to [`mcat`](https://github.com/Skardyy/mcat):
 
 ```sh
-what-a-look -i ./README.md --force-dark | mcat -e html -I
+what-a-look --force-dark ./README.md | mcat -e html -I
 ```
 
 Pipe to [`lynx`](https://lynx.invisible-island.net/index.html):
 
 ```sh
-what-a-look -i ./README.md | lynx -stdin
+what-a-look --no-unsafe-html ./README.md | lynx -stdin
 ```
 
 ## Licensing
@@ -71,3 +97,6 @@ terms is available [here](LICENSES/GPL-3.0-or-later.txt).
 Being [REUSE-compliant](https://reuse.software/), every file, if possible, contains a license header with information on
 its copyrights. You can get a Software Bill Of Materials by installing the [REUSE
 tool](https://codeberg.org/fsfe/reuse-tool.git), cloning this repository, and running `reuse spdx -o sbom.spdx`.
+
+Is made available to download, on the [release page](https://github.com/Aziks0/muteit/releases/latest) and for every
+release, a `LICENSES.md` file containing all the licensing terms of the code used by this software.
