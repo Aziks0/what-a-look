@@ -18,21 +18,33 @@ Download the [latest pre-built executable for your system](https://github.com/Az
 
 ### JS package manager
 
-Use the javascript package manager of your choice to install `what-a-look` globally:
+Use the javascript package manager of your choice to run the package:
 
 ```sh
-npm install -g what-a-look
-bun install -g what-a-look
-pnpm add -g what-a-look
+npx what-a-look [OPTIONS] MARKDOWN_FILE
+bunx what-a-look [OPTIONS] MARKDOWN_FILE
+pnpx what-a-look [OPTIONS] MARKDOWN_FILE
 ```
 
-Or run the package directly:
-
-```sh
-npx what-a-look [OPTIONS]
-bunx what-a-look [OPTIONS]
-pnpx what-a-look [OPTIONS]
-```
+> [!WARNING]
+> Installing the package globally is **not recommended**. If you choose to do so anyway, note that you'll probably need
+> to install the native lib for your system _globally as well_.
+>
+> #### Examples
+>
+> For Windows x86-64:
+>
+> ```bash
+> npm i -g what-a-look
+> npm i -g @aziks/what-a-look-win32-x64-msvc
+> ```
+>
+> For Linux ARM64 with `GNU`:
+>
+> ```bash
+> npm i -g what-a-look
+> npm i -g @aziks/what-a-look-linux-arm64-gnu
+> ```
 
 ### Build it
 
@@ -61,6 +73,7 @@ what-a-look [OPTIONS] MARKDOWN_FILE
 - `--force-dark` — Force the preview to use dark-mode.
 - `-h`, `--help` — Print help.
 
+<!-- markdownlint-disable MD024 -->
 ### Examples
 
 Write to a file:
