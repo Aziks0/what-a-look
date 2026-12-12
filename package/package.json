@@ -16,8 +16,7 @@
     "gfm",
     "github"
   ],
-  "module": "index.js",
-  "type": "module",
+  "main": "index.js",
   "files": [
     "index.js",
     "generated/index.js",

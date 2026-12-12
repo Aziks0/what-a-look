@@ -6,6 +6,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { run } from "./generated/index";
+const bindings = require("./generated/index");
 
-run(process.argv);
+bindings.run(process.argv);
