@@ -19,12 +19,7 @@ struct Args {
 }
 
 impl Args {
-    fn parse(mut process_args: impl Iterator<Item = String>) -> Self {
-        fn exit_help(message: &str) -> ! {
-            eprintln!("Error: {}\n\nFor more information, try '--help'.", message);
-            std::process::exit(1);
-        }
-
+    fn try_parse(mut process_args: impl Iterator<Item = String>) -> Result<Self, &'static str> {
         fn print_help() -> ! {
             const HELP: &str = "
 what-a-look, get an html file to preview your GitHub markdown files.
@@ -65,35 +60,38 @@ Options:
                 "-c" | "--canonicalize" => args.canonicalize = true,
                 "-o" | "--output" => {
                     if args.output.is_some() {
-                        exit_help("Only one output allowed");
+                        return Err("Only one output allowed");
                     }
 
-                    args.output = process_args
-                        .next()
-                        .map(PathBuf::from)
-                        .or_else(|| exit_help("Missing output file path"))
+                    args.output = match process_args.next().map(PathBuf::from) {
+                        arg @ Some(_) => arg,
+                        None => return Err("Missing output file path"),
+                    };
                 }
                 positional if args.input == PathBuf::new() => {
                     args.input = PathBuf::from(positional);
                 }
-                _ => exit_help("Only one positional argument allowed"),
+                _ => return Err("Only one positional argument allowed"),
             }
         }
 
         if args.input == PathBuf::new() {
-            exit_help("Missing markdown file path");
+            return Err("Missing markdown file path");
         }
 
         if args.canonicalize && !args.unsafe_html {
-            exit_help("'--no-unsafe' cannot be used with '--canonicalize' as it is unsafe");
+            return Err("'--no-unsafe' cannot be used with '--canonicalize' as it is unsafe");
         }
 
-        args
+        Ok(args)
     }
 }
 
 pub fn run(process_args: impl Iterator<Item = String>) {
-    let args = Args::parse(process_args);
+    let args = Args::try_parse(process_args).unwrap_or_else(|err| {
+        eprintln!("Error: {}\n\nFor more information, try '--help'.", err);
+        std::process::exit(1);
+    });
 
     if !args.overwrite
         && let Some(output) = &args.output
