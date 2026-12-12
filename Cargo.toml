@@ -14,8 +14,8 @@ include = [
   "src/**",
   "Cargo.lock",
   "Cargo.toml",
+  "LICENSES.md",
   "./README.md",
-  "./LICENSES.md",
 ]
 
 [dependencies]
