@@ -4,7 +4,9 @@
   "scripts": {
     "typecheck": "bun check",
     "fmt": "bunx biome check --fix",
-    "build-napi": "napi build -p napi-lib -o package/generated --package-json-path package/package.json --platform --release"
+    "build-napi": "napi build -p napi-lib -o package/generated --package-json-path package/package.json --platform --release",
+    "build-js": "bun build --check --production --target node --external '@aziks/*' --loader '.node:empty' --outdir package/dist ./package/index.ts",
+    "build": "bun run build-napi && bun run build-js"
   },
   "dependencies": {
     "@primer/octicons": "^19.43.0",
