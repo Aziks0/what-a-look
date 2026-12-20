@@ -66,7 +66,7 @@ what-a-look [OPTIONS] MARKDOWN_FILE
 
 ### Options
 
-- `-o`, `--out` — Path to output file. Default is to print to stdout.
+- `-o`, `--output` — Path to output file. Default is to print to stdout.
 - `-c`, `--canonicalize` — Convert paths to their absolute and normalized form.
 - `--no-unsafe-html` — Remove html elements from the input. Use it if you don't trust the input.
 - `--no-overwrite` — Do not overwrite the output file if it already exists. Default is to overwrite.

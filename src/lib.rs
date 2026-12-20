@@ -27,15 +27,15 @@ what-a-look, get an html file to preview your GitHub markdown files.
 Usage: what-a-look [OPTIONS] MARKDOWN_FILE
 
 Positional arguments:
-  MARKDOWN_FILE      Path to markdown file.
+  MARKDOWN_FILE            Path to markdown file.
 
 Options:
-  -o, --out OUT_FILE Path to output file. Default is to print to stdout.
-  -c, --canonicalize Convert paths to their absolute and normalized form.
-  --no-unsafe-html   Remove html elements from the input. Use it if you don't trust the input.
-  --no-overwrite     Do not overwrite the output file if it already exists. Default is to overwrite.
-  --force-dark       Force the preview to use dark-mode.
-  -h, --help         Print help.
+  -o, --output OUTPUT_FILE Path to output file. Default is to print to stdout.
+  -c, --canonicalize       Convert paths to their absolute and normalized form.
+  --no-unsafe-html         Remove html elements from the input. Use it if you don't trust the input.
+  --no-overwrite           Do not overwrite the output file if it already exists. Default is to overwrite.
+  --force-dark             Force the preview to use dark-mode.
+  -h, --help               Print help.
 ";
 
             println!("{}", HELP.trim_ascii());
