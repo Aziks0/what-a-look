@@ -71,6 +71,7 @@ what-a-look [OPTIONS] MARKDOWN_FILE
 - `--no-unsafe-html` — Remove html elements from the input. Use it if you don't trust the input.
 - `--no-overwrite` — Do not overwrite the output file if it already exists. Default is to overwrite.
 - `--force-dark` — Force the preview to use dark-mode.
+- `-v`, `--version` — Print version.
 - `-h`, `--help` — Print help.
 
 <!-- markdownlint-disable MD024 -->

@@ -35,10 +35,16 @@ Options:
   --no-unsafe-html         Remove html elements from the input. Use it if you don't trust the input.
   --no-overwrite           Do not overwrite the output file if it already exists. Default is to overwrite.
   --force-dark             Force the preview to use dark-mode.
+  -v, --version            Print version.
   -h, --help               Print help.
 ";
 
             println!("{}", HELP.trim_ascii());
+            std::process::exit(0);
+        }
+
+        fn print_version() -> ! {
+            println!("what-a-look {}", env!("CARGO_PKG_VERSION"));
             std::process::exit(0);
         }
 
@@ -54,6 +60,7 @@ Options:
         while let Some(arg) = process_args.next() {
             match arg.as_str() {
                 "--help" => print_help(),
+                "-v" | "--version" => print_version(),
                 "--no-unsafe-html" => args.unsafe_html = false,
                 "--no-overwrite" => args.overwrite = false,
                 "--force-dark" => args.force_dark = true,
