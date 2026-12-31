@@ -9,7 +9,7 @@
     "build": "bun run build-napi && bun run build-js"
   },
   "dependencies": {
-    "@primer/octicons": "^19.43.0",
+    "@primer/octicons": "^19.44.0",
     "github-markdown-css": "^5.9.0"
   },
   "devDependencies": {
