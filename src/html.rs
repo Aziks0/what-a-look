@@ -8,8 +8,8 @@ use crate::{markdown, utils};
 
 const fn page_as_parts() -> (&'static str, &'static str, &'static str) {
     const TEMPLATE: &str = include_str!(concat!(
-        env!("CARGO_WORKSPACE_DIR"),
-        "assets/markdown.html.template"
+        env!("CARGO_MANIFEST_DIR"),
+        "/assets/markdown.html.template"
     ));
 
     let needle = "{{ GITHUB_MARKDOWN_CSS }}";
@@ -30,18 +30,18 @@ pub fn from_markdown(
     force_dark: bool,
 ) -> String {
     const FULL_CSS: &str = include_str!(concat!(
-        env!("CARGO_WORKSPACE_DIR"),
-        "assets/generated/full.css"
+        env!("CARGO_MANIFEST_DIR"),
+        "/assets/generated/full.css"
     ));
 
     const COLOR_SCHEME_CSS: &str = include_str!(concat!(
-        env!("CARGO_WORKSPACE_DIR"),
-        "assets/generated/color-scheme.css"
+        env!("CARGO_MANIFEST_DIR"),
+        "/assets/generated/color-scheme.css"
     ));
 
     const FORCE_DARK_CSS: &str = include_str!(concat!(
-        env!("CARGO_WORKSPACE_DIR"),
-        "assets/generated/force-dark.css"
+        env!("CARGO_MANIFEST_DIR"),
+        "/assets/generated/force-dark.css"
     ));
 
     let markdown = markdown::to_html_elements(markdown, root, unsafe_html, canonicalize);

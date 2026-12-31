@@ -167,24 +167,24 @@ fn format_node_canonicalize(
 
 fn icon(alert_type: AlertType) -> &'static str {
     const ALERT: &str = include_str!(concat!(
-        env!("CARGO_WORKSPACE_DIR"),
-        "assets/generated/alert.svg"
+        env!("CARGO_MANIFEST_DIR"),
+        "/assets/generated/alert.svg"
     ));
     const INFO: &str = include_str!(concat!(
-        env!("CARGO_WORKSPACE_DIR"),
-        "assets/generated/info.svg"
+        env!("CARGO_MANIFEST_DIR"),
+        "/assets/generated/info.svg"
     ));
     const LIGHT_BULB: &str = include_str!(concat!(
-        env!("CARGO_WORKSPACE_DIR"),
-        "assets/generated/light-bulb.svg"
+        env!("CARGO_MANIFEST_DIR"),
+        "/assets/generated/light-bulb.svg"
     ));
     const REPORT: &str = include_str!(concat!(
-        env!("CARGO_WORKSPACE_DIR"),
-        "assets/generated/report.svg"
+        env!("CARGO_MANIFEST_DIR"),
+        "/assets/generated/report.svg"
     ));
     const STOP: &str = include_str!(concat!(
-        env!("CARGO_WORKSPACE_DIR"),
-        "assets/generated/stop.svg"
+        env!("CARGO_MANIFEST_DIR"),
+        "/assets/generated/stop.svg"
     ));
 
     match alert_type {
