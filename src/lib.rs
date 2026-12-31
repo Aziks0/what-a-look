@@ -59,7 +59,7 @@ Options:
 
         while let Some(arg) = process_args.next() {
             match arg.as_str() {
-                "--help" => print_help(),
+                "-h" | "--help" => print_help(),
                 "-v" | "--version" => print_version(),
                 "--no-unsafe-html" => args.unsafe_html = false,
                 "--no-overwrite" => args.overwrite = false,
