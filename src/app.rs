@@ -72,7 +72,7 @@ impl Generate {
                 )
             })
         } else {
-            println!("{}", html);
+            print!("{}", html);
         }
     }
 }
