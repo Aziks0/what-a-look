@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Benjamin DIDIER <contact@aziks.aleeas.com>
+// SPDX-FileCopyrightText: 2026–2027 Benjamin DIDIER <contact@aziks.aleeas.com>
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -14,9 +14,11 @@ const fn page_as_parts() -> (&'static str, &'static str, &'static str) {
 
     let needle = "{{ GITHUB_MARKDOWN_CSS }}";
     let (before_style, rest) = utils::split(TEMPLATE, needle);
+    assert!(!rest.is_empty(), "needle was not found");
 
     let needle = "{{ GITHUB_MARKDOWN_BODY }}";
     let (before_body, rest) = utils::split(rest, needle);
+    assert!(!rest.is_empty(), "needle was not found");
 
     (before_style, before_body, rest)
 }
