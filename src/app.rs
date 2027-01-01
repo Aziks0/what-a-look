@@ -147,6 +147,10 @@ Options:
                         None => return Err("Missing output file path"),
                     };
                 }
+                arg if arg.starts_with("-") => {
+                    let message = format!("Unexpected argument: '{}'", arg);
+                    return Err(message.leak());
+                }
                 positional if args.input == PathBuf::new() => {
                     args.input = PathBuf::from(positional);
                 }
