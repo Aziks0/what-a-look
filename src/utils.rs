@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Benjamin DIDIER <contact@aziks.aleeas.com>
+// SPDX-FileCopyrightText: 2026–2027 Benjamin DIDIER <contact@aziks.aleeas.com>
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -53,12 +53,18 @@ pub const fn split<'a>(string: &'a str, needle: &str) -> (&'a str, &'a str) {
     }
 }
 
+#[doc(hidden)]
+pub mod __private {
+    pub fn exit_error(args: std::fmt::Arguments) -> ! {
+        std::hint::cold_path();
+        eprintln!("Error: {}", args);
+        std::process::exit(1);
+    }
+}
+
 macro_rules! exit_error {
     ($($arg:tt)*) => {{
-        std::hint::cold_path();
-        eprint!("Error: ");
-        eprintln!($($arg)*);
-        std::process::exit(1);
+        $crate::utils::__private::exit_error(format_args!($($arg)*))
     }};
 }
 pub(crate) use exit_error;
