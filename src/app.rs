@@ -2,7 +2,8 @@
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-use std::fs;
+use std::fs::{self, File};
+use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 
 use crate::{html, utils};
@@ -26,20 +27,6 @@ pub struct Generate {
 impl Generate {
     /// Generate an html file from a markdown file.
     fn run(&self) {
-        if !self.overwrite
-            && let Some(output) = &self.output
-        {
-            match output.try_exists() {
-                Ok(false) => {}
-                Ok(true) => utils::exit_error!("Output file already exists"),
-                Err(err) => utils::exit_error!(
-                    "Could not check if output file already exists at {}: {}",
-                    output.display(),
-                    err
-                ),
-            }
-        }
-
         let html = {
             let markdown = fs::read_to_string(&self.input).unwrap_or_else(|err| {
                 utils::exit_error!(
@@ -64,7 +51,34 @@ impl Generate {
         };
 
         if let Some(output) = &self.output {
-            fs::write(output, html).unwrap_or_else(|err| {
+            let mut file = {
+                let mut options = File::options();
+                options.write(true).truncate(true).create(true);
+
+                if !self.overwrite {
+                    options.create_new(true);
+
+                    #[cfg(target_os = "windows")]
+                    {
+                        use std::os::windows::fs::OpenOptionsExt;
+
+                        options.share_mode(0);
+                    }
+                }
+
+                options.open(output).unwrap_or_else(|err| match err.kind() {
+                    io::ErrorKind::AlreadyExists => {
+                        utils::exit_error!("Output file already exists")
+                    }
+                    _ => utils::exit_error!(
+                        "Could not open output file at {}: {}",
+                        output.display(),
+                        err
+                    ),
+                })
+            };
+
+            file.write_all(html.as_bytes()).unwrap_or_else(|err| {
                 utils::exit_error!(
                     "Could not write to output file at {}: {}",
                     output.display(),
