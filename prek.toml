@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Benjamin DIDIER <contact@aziks.aleeas.com>
+# SPDX-FileCopyrightText: 2026–2027 Benjamin DIDIER <contact@aziks.aleeas.com>
 #
 # SPDX-License-Identifier: CC0-1.0
 
@@ -64,6 +64,13 @@ hooks = [{ id = "zizmor", args = ["--pedantic", "--no-progress"] }]
 [[repos]]
 repo = "builtin"
 hooks = [
+  {
+    id = "deny-pattern",
+    name = "Disallow `CARGO_WORKSPACE_DIR` env",
+    description = "Disallow `CARGO_WORKSPACE_DIR` env usage in published crate",
+    args = ["CARGO_WORKSPACE_DIR"],
+    files = { glob = "src/**/*.rs" },
+  },
   { id = "trailing-whitespace" },
   {
     id = "end-of-file-fixer",
