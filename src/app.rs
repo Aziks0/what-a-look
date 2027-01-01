@@ -151,14 +151,14 @@ Options:
                     let message = format!("Unexpected argument: '{}'", arg);
                     return Err(message.leak());
                 }
-                positional if args.input == PathBuf::new() => {
+                positional if args.input.is_empty() => {
                     args.input = PathBuf::from(positional);
                 }
                 _ => return Err("Only one positional argument allowed"),
             }
         }
 
-        if args.input == PathBuf::new() {
+        if args.input.is_empty() {
             return Err("Missing markdown file path");
         }
 
